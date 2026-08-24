@@ -31,7 +31,7 @@ async function handlePage(pageId, folderPath) {
     }
 }
 
-function handleContents(detail, bookPath) {
+async function handleContents(detail, bookPath) {
     for (const content of detail.contents) {
         switch (content.type) {
             case 'chapter':
@@ -41,12 +41,12 @@ function handleContents(detail, bookPath) {
                     if (page.template) {
                         continue;
                     }
-                    handlePage(page.id, chapterPath);
+                    await handlePage(page.id, chapterPath);
                 }
                 break;
             case 'page':
                 if (!content.template) {
-                    handlePage(content.id, bookPath);
+                    await handlePage(content.id, bookPath);
                 }
                 break;
             default:
