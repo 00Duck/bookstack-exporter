@@ -12,7 +12,7 @@ for (const book of books) {
         break;
     }
     let bookPath = path.join(process.env.OUTPUT_PATH, detail.slug)
-    fs.mkdirSync(bookPath, {recursive: true})
+    fs.mkdirSync(bookPath, { recursive: true })
     handleContents(detail, bookPath);
 }
 
@@ -22,7 +22,8 @@ async function handlePage(pageId, folderPath) {
         console.error(`Issue getPageDetails and page id ${pageId}`);
         return;
     }
-    const content = await call(`${process.env.BASE_URL}/api/pages/${pageId}/export/markdown`)
+    const content = page.markdown && page.markdown != '' ? page.markdown :
+        await call(`${process.env.BASE_URL}/api/pages/${pageId}/export/markdown`)
     try {
         fs.writeFileSync(path.join(folderPath, page.slug + '.md'), content);
     } catch (e) {
